@@ -8,12 +8,15 @@ use App\Http\Controllers\ReservasiController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\DokterDashboardController;
 use App\Http\Controllers\DashboardPasienController;
+use App\Http\Controllers\ListObatController;
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
 */
+
+Route::get('/list_obat', [ListObatController::class, 'show']);
 
 // ==================== DASHBOARD ROUTES (untuk redirect setelah login) ====================
 Route::prefix('dashboard')->name('dashboard.')->group(function () {
@@ -25,7 +28,7 @@ Route::prefix('dashboard')->name('dashboard.')->group(function () {
 // ==================== HOME & PUBLIC ROUTES ====================
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/dokter', [DokterController::class, 'index'])->name('dokter');
-
+Route::get('/list-obat', [ListObatController::class, 'show'])->name('list-obat');
 // ==================== AUTH ROUTES ====================
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
